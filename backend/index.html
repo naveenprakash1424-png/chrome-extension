@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>YouTube Transcript</title>
+</head>
+<body>
+
+    <h2>YouTube Transcript Fetcher</h2>
+
+    <input type="text" id="videoId" placeholder="Enter Video ID or URL">
+    <button onclick="getTranscript()">Get Transcript</button>
+
+    <p id="result"></p>
+
+    <script>
+        function getTranscript() {
+            const input = document.getElementById("videoId").value;
+
+            fetch(`http://127.0.0.1:5000/transcript?video_id=${input}`)
+                .then(response => response.json())
+                .then(data => {
+                    if (data.status === "success") {
+                        document.getElementById("result").innerText = data.transcript;
+                    } else {
+                        document.getElementById("result").innerText = data.message;
+                    }
+                })
+                .catch(error => {
+                    console.error(error);
+                    document.getElementById("result").innerText = "Error occurred";
+                });
+        }
+    </script>
+
+</body>
+</html>
